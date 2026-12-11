@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { loadPeriod } from '../lib/data'
-import { localDate, addDays, money, hoursLabel, timeLabel, dayLabel, pauseLabel } from '../lib/format'
+import { localDate, addDays, money, hoursLabel, timeLabel, dayLabel, pauseLabel, isDate } from '../lib/format'
 import { summarize, shiftTimes } from '../lib/metrics'
 import { Header, Stat, Badge, Icon, ErrorMsg } from '../ui'
 
@@ -50,6 +50,7 @@ export default function Relatorios({ user, name, go, openMenu, tab: initialTab =
   useEffect(() => {
     let alive = true
     setData(null); setError('')
+    if (!isDate(start) || !isDate(end)) { setError('Termine de digitar as duas datas (dia, mês e ano).'); return }
     if (start > end) { setError('A data inicial precisa ser antes da final.'); return }
     loadPeriod(start, end).then((d) => alive && setData(d)).catch((e) => alive && setError(e.message))
     return () => { alive = false }

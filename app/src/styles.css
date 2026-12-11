@@ -65,7 +65,9 @@ legend { padding: 0; margin-bottom: 8px; }
 .field input:focus, .money-input:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
 .money-input { display: flex; align-items: center; gap: 8px; }
 .money-input span { color: var(--muted); }
-.money-input input { border: 0; background: transparent; height: 100%; flex: 1; min-width: 0; padding: 0; outline: none; }
+/* O campo de dentro do "R$" não desenha borda nem contorno próprio: quem mostra o foco é a caixa de fora.
+   (Sem o :focus aqui, a regra ".field input:focus" desenhava um SEGUNDO contorno verde, maior que a caixa.) */
+.money-input input, .money-input input:focus { border: 0; border-radius: 0; background: transparent; height: 100%; flex: 1; width: auto; min-width: 0; padding: 0; outline: none; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips.center { justify-content: center; }

@@ -35,7 +35,12 @@ export function clock(seconds) {
 export const timeLabel = (ts) =>
   new Intl.DateTimeFormat('pt-BR', { timeZone: TZ, hour: '2-digit', minute: '2-digit' }).format(new Date(ts))
 
+// Data completa e plausível (AAAA-MM-DD, de 2000 em diante). Enquanto a pessoa digita,
+// o campo de data passa por valores vazios ou tipo "0002-12-07": esses não valem.
+export const isDate = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d || '') && d >= '2000-01-01' && !Number.isNaN(Date.parse(d))
+
 export function dayLabel(iso, opts = { weekday: 'long', day: 'numeric', month: 'long' }) {
+  if (!isDate(iso)) return '…' // data incompleta: mostra reticências em vez de quebrar a tela
   const t = new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC', ...opts }).format(new Date(iso + 'T12:00:00Z'))
   return t.charAt(0).toUpperCase() + t.slice(1)
 }
