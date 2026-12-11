@@ -2,6 +2,8 @@ import { useEffect, useState, useCallback } from 'react'
 import { supabase, configOk } from './lib/supabase'
 import Login from './screens/Login'
 import Onboarding from './screens/Onboarding'
+import Whatsapp from './screens/Whatsapp'
+import Admin from './screens/Admin'
 import Hoje from './screens/Hoje'
 import Encerrar from './screens/Encerrar'
 import Despesa from './screens/Despesa'
@@ -15,7 +17,8 @@ import AjusteDia from './screens/AjusteDia'
 import { Privacidade, Termos } from './screens/Legal'
 
 // O App decide qual tela mostrar:
-// sem login → Login · sem meta → Onboarding · com tudo → telas do dia a dia.
+// sem login → Login · sem meta → Onboarding · sem WhatsApp → Whatsapp · com tudo → telas do dia a dia.
+// /admin → painel do gestor (só para contas na tabela admins).
 export default function App() {
   const [session, setSession] = useState(undefined) // undefined = ainda carregando
   const [profile, setProfile] = useState(null)
@@ -62,7 +65,10 @@ export default function App() {
     return <div className="center-page"><p className="muted">Carregando…</p></div>
   }
   if (!session) return <Login />
+  // Painel do gestor: não passa pelo cadastro de motorista (a própria tela confere se é admin).
+  if (path === '/admin') return <Admin session={session} />
   if (!profile.hourly_goal) return <Onboarding profile={profile} onDone={loadProfile} />
+  if (!profile.whatsapp) return <Whatsapp profile={profile} onDone={loadProfile} />
 
   const go = (name, p = {}) => { setParams(p); setScreen(name); setMenuOpen(false); window.scrollTo(0, 0) }
   const user = { ...profile, email: session.user.email }

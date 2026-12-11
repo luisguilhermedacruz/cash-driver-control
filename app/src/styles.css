@@ -166,6 +166,29 @@ legend { padding: 0; margin-bottom: 8px; }
 .welcome .btn { width: 100%; margin-top: 8px; }
 .welcome-title { margin: 0; font-size: 24px; line-height: 1.25; }
 .welcome-tag { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 3px 10px; }
+/* Painel do gestor (/admin): pensado para o computador, mas funciona no celular */
+.admin { max-width: 1100px; margin: 0 auto; padding: 20px 16px 40px; display: flex; flex-direction: column; gap: 18px; }
+.admin-top { display: flex; justify-content: space-between; align-items: center; }
+.pill-admin { margin-left: 8px; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--accent-ink); background: var(--accent); border-radius: 999px; padding: 3px 10px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.kpi { display: flex; flex-direction: column; gap: 4px; text-align: left; color: inherit; font: inherit; }
+button.kpi { cursor: pointer; }
+.kpi-value { font-size: 26px; font-weight: 700; }
+.kpi-warn { border-color: #EAB308; } .kpi-warn .kpi-value { color: #FACC15; }
+.kpi-bad { border-color: var(--danger); } .kpi-bad .kpi-value { color: var(--danger); }
+.admin-tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.admin-search { flex: 1; min-width: 240px; height: 48px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); color: inherit; padding: 0 14px; font-size: 15px; }
+.admin-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.admin-user { display: flex; flex-direction: column; gap: 10px; }
+.admin-facts { display: grid; gap: 2px; }
+.admin-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.admin a.btn { text-decoration: none; color: inherit; }
+.admin-actions .btn-small { height: 42px; font-size: 14px; padding: 0 14px; }
+.plan-badge { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 4px 10px; border: 1px solid var(--border); }
+.plan-standard { color: #60A5FA; border-color: #60A5FA; }
+.plan-premium { color: #FACC15; border-color: #FACC15; }
+.st { font-size: 14px; font-weight: 600; }
+.st-emdia { color: var(--accent); } .st-vencendo { color: #FACC15; } .st-vencido { color: var(--danger); } .st-free { color: var(--muted); }
 /* Tablet (e computador): a coluna fica mais larga e os textos um pouco maiores. */
 @media (min-width: 700px) {
   .app, .page.login { max-width: 640px; }
