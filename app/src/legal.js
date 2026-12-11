@@ -3,5 +3,5 @@ export const LEGAL = {
   controlador: 'Luis Guilherme da Cruz Matos',
   contato: 'luisguilhermedev@gmail.com',
   site: 'https://quantofez.com.br',
-  vigencia: '23 de novembro de 2026',
+  vigencia: '11 de dezembro de 2026',
 }

@@ -27,7 +27,8 @@ export function Privacidade() {
 
       <h2>2. Quais dados coletamos</h2>
       <ul>
-        <li><strong>Dados da conta:</strong> nome, e-mail e foto de perfil (quando você entra com o Google) e a senha (quando entra com e-mail, guardada de forma criptografada).</li>
+        <li><strong>Dados da conta:</strong> nome, e-mail, número de WhatsApp, foto de perfil (quando você entra com o Google) e a senha (quando entra com e-mail, guardada de forma criptografada).</li>
+        <li><strong>Dados do plano:</strong> plano contratado, valor, datas de pagamento e de vencimento.</li>
         <li><strong>Dados que você lança:</strong> turnos de trabalho (início, fim e pausas), ganhos por plataforma, despesas (categoria, valor, descrição e tipo de combustível), sua meta de ganhos por hora e observações.</li>
         <li><strong>Dados técnicos:</strong> informações mínimas para manter você conectado, guardadas no seu navegador.</li>
       </ul>
@@ -36,6 +37,7 @@ export function Privacidade() {
       <h2>3. Para que usamos</h2>
       <ul>
         <li>Criar e manter sua conta e permitir o login.</li>
+        <li>Falar com você pelo WhatsApp ou e-mail sobre sua conta, suporte, planos e cobranças.</li>
         <li>Calcular suas métricas (horas, ganho por hora, lucro, avaliação do dia) e gerar relatórios.</li>
         <li>Melhorar o app, usando apenas números agregados, sem identificar ninguém.</li>
       </ul>
@@ -45,7 +47,7 @@ export function Privacidade() {
       <p>Não vendemos nem cedemos seus dados. Usamos fornecedores que processam dados em nosso nome:</p>
       <ul>
         <li><strong>Supabase</strong>: banco de dados e autenticação (servidores na região de São Paulo).</li>
-        <li><strong>Vercel</strong>: hospedagem do site.</li>
+        <li><strong>Cloudflare</strong> e <strong>Vercel</strong>: hospedagem do site.</li>
         <li><strong>Google</strong>: apenas quando você escolhe entrar com sua conta Google.</li>
       </ul>
       <p>Alguns desses fornecedores podem processar dados fora do Brasil, com medidas de proteção adequadas.</p>

@@ -70,3 +70,21 @@ export function timeInput(ts) {
 // Junta dia (AAAA-MM-DD) + hora (HH:MM) de São Paulo num timestamp.
 // O Brasil não tem horário de verão desde 2019, então o fuso é sempre -03:00.
 export const toTs = (date, hhmm) => `${date}T${hhmm}:00-03:00`
+
+// WhatsApp: guardamos só os números com DDD (11987654321) e mostramos (11) 98765-4321.
+export const onlyDigits = (t) => (t || '').replace(/\D/g, '')
+export function phoneLabel(d) {
+  d = onlyDigits(d)
+  if (d.length === 11) return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`
+  if (d.length === 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`
+  return d
+}
+// Formata enquanto digita: (11) 98765-4321
+export function phoneMask(t) {
+  const d = onlyDigits(t).slice(0, 11)
+  if (d.length <= 2) return d.length ? `(${d}` : ''
+  if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`
+  if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`
+  return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`
+}
+export const phoneOk = (t) => /^[0-9]{10,11}$/.test(onlyDigits(t))

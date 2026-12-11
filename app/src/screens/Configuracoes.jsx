@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
-import { parseMoney } from '../lib/format'
+import { parseMoney, onlyDigits, phoneMask, phoneOk, phoneLabel } from '../lib/format'
 import { Header, ErrorMsg, Icon } from '../ui'
 
 // Grupos fixos de despesa (os mesmos do banco). Toda despesa nova PRECISA cair num deles,
@@ -17,6 +17,7 @@ const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase()
 export default function Configuracoes({ user, name, go, openMenu, onSaved }) {
   const [fullName, setFullName] = useState(user.full_name || '')
   const [goal, setGoal] = useState(String(user.hourly_goal ?? '').replace('.', ','))
+  const [phone, setPhone] = useState(phoneLabel(user.whatsapp))
   const [error, setError] = useState('')
   const [ok, setOk] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -25,8 +26,9 @@ export default function Configuracoes({ user, name, go, openMenu, onSaved }) {
     e.preventDefault()
     const g = parseMoney(goal)
     if (!g || Number.isNaN(g) || g <= 0) { setError('A meta precisa ser maior que zero.'); return }
+    if (!phoneOk(phone)) { setError('Digite o WhatsApp com DDD, ex.: (11) 98765-4321'); return }
     setBusy(true); setError(''); setOk(false)
-    const { error } = await supabase.from('profiles').update({ full_name: fullName.trim() || null, hourly_goal: g }).eq('id', user.id)
+    const { error } = await supabase.from('profiles').update({ full_name: fullName.trim() || null, hourly_goal: g, whatsapp: onlyDigits(phone) }).eq('id', user.id)
     setBusy(false)
     if (error) setError(error.message)
     else { setOk(true); onSaved() }
@@ -41,6 +43,9 @@ export default function Configuracoes({ user, name, go, openMenu, onSaved }) {
           <label className="field"><span>Seu nome</span><input value={fullName} onChange={(e) => setFullName(e.target.value)} autoComplete="name" /></label>
           <label className="field"><span>Meta de ganhos por hora</span>
             <div className="money-input"><span>R$</span><input inputMode="decimal" value={goal} onChange={(e) => setGoal(e.target.value)} /></div>
+          </label>
+          <label className="field"><span>WhatsApp com DDD</span>
+            <input type="tel" inputMode="tel" autoComplete="tel-national" placeholder="(11) 98765-4321" value={phone} onChange={(e) => setPhone(phoneMask(e.target.value))} />
           </label>
           <span className="muted small">E-mail: {user.email} · Plano: {user.plan || 'free'}</span>
           <ErrorMsg error={error} />
