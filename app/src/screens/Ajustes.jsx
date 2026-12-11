@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { localDate, money, dayLabel } from '../lib/format'
+import { localDate, money, dayLabel, isDate } from '../lib/format'
+import DateField from '../DateField'
 import { loadPeriod } from '../lib/data'
 import { Header, Icon, ErrorMsg } from '../ui'
 
@@ -73,11 +74,9 @@ export default function Ajustes({ user, name, go, openMenu, month }) {
         <div className="card stack-8">
           <span className="strong">Adicionar em outro dia</span>
           <span className="muted small">Para um dia que ainda não tem nada lançado.</span>
-          <label className="field"><span>Dia</span>
-            <input type="date" value={other} max={today} onChange={(e) => setOther(e.target.value)} />
-          </label>
-          <button className="btn btn-secondary" onClick={() => other && open(other)} disabled={!other}>
-            <Icon name="plus" size={20} /> Abrir {other ? dayLabel(other, { day: '2-digit', month: '2-digit' }) : 'dia'}
+          <DateField label="Dia" value={other} max={today} onChange={setOther} />
+          <button className="btn btn-secondary" onClick={() => isDate(other) && open(other)} disabled={!isDate(other)}>
+            <Icon name="plus" size={20} /> Abrir {isDate(other) ? dayLabel(other, { day: '2-digit', month: '2-digit' }) : 'dia'}
           </button>
         </div>
       </main>

@@ -3,6 +3,7 @@ import { loadPeriod } from '../lib/data'
 import { localDate, addDays, money, hoursLabel, timeLabel, dayLabel, pauseLabel, isDate } from '../lib/format'
 import { summarize, shiftTimes } from '../lib/metrics'
 import { Header, Stat, Badge, Icon, ErrorMsg } from '../ui'
+import DateField from '../DateField'
 
 // O gerador de PDF é carregado só quando o relatório abre (deixa o resto do app mais leve).
 const pdfModule = () => import('../lib/pdf')
@@ -79,8 +80,8 @@ export default function Relatorios({ user, name, go, openMenu, tab: initialTab =
 
         {tab === 'datas' ? (
           <div className="grid-2">
-            <label className="field"><span>De</span><input type="date" value={from} max={today} onChange={(e) => setFrom(e.target.value)} /></label>
-            <label className="field"><span>Até</span><input type="date" value={to} max={today} onChange={(e) => setTo(e.target.value)} /></label>
+            <DateField label="De" value={from} max={today} onChange={setFrom} />
+            <DateField label="Até" value={to} max={today} onChange={setTo} />
           </div>
         ) : (
           <div className="row-between">

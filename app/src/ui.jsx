@@ -2,6 +2,7 @@
 
 const paths = {
   menu: 'M4 7h16M4 12h16M4 17h16',
+  calendar: 'M4 7h16v13H4zM4 11h16M8 4v5M16 4v5',
   back: 'M15 5l-7 7 7 7',
   plus: 'M12 5v14M5 12h14',
   close: 'M6 6l12 12M18 6L6 18',
