@@ -9,6 +9,7 @@ import Relatorios from './screens/Relatorios'
 import Perfil from './screens/Perfil'
 import Configuracoes from './screens/Configuracoes'
 import Menu from './screens/Menu'
+import Welcome from './Welcome'
 import Ajustes from './screens/Ajustes'
 import AjusteDia from './screens/AjusteDia'
 import { Privacidade, Termos } from './screens/Legal'
@@ -79,6 +80,7 @@ export default function App() {
       {screen === 'perfil' && <Perfil {...common} />}
       {screen === 'config' && <Configuracoes {...common} onSaved={loadProfile} />}
       {menuOpen && <Menu {...common} close={() => setMenuOpen(false)} />}
+      <Welcome />{/* aviso da fase de testes: só na primeira vez */}
     </div>
   )
 }
