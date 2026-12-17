@@ -4,7 +4,7 @@ import { ErrorMsg } from '../ui'
 
 // Tela 1 · Login: Google (OAuth) ou e-mail e senha.
 export default function Login() {
-  const [mode, setMode] = useState('entrar') // 'entrar' ou 'criar'
+  const [mode, setMode] = useState('entrar') // 'entrar', 'criar' ou 'esqueci'
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -25,7 +25,14 @@ export default function Login() {
   async function submit(e) {
     e.preventDefault()
     setError(''); setInfo(''); setBusy(true)
-    if (mode === 'entrar') {
+    if (mode === 'esqueci') {
+      // O Supabase manda um e-mail com um link. Ao clicar, a pessoa volta pro site já
+      // "autorizada a trocar a senha" e o App mostra a tela de nova senha.
+      const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin })
+      if (error) setError(error.message)
+      // Mesma mensagem existindo ou não a conta: assim ninguém descobre quais e-mails têm cadastro.
+      else setInfo('Se existir uma conta com esse e-mail, enviamos um link para criar uma nova senha. Confira também o spam.')
+    } else if (mode === 'entrar') {
       const { error } = await supabase.auth.signInWithPassword({ email, password })
       if (error) setError(error.message === 'Invalid login credentials' ? 'E-mail ou senha incorretos.' : error.message)
     } else {
@@ -65,18 +72,21 @@ export default function Login() {
           <span>E-mail</span>
           <input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
         </label>
-        <label className="field">
+        {mode !== 'esqueci' && <label className="field">
           <span>Senha</span>
           <input type="password" required minLength={6} autoComplete={mode === 'entrar' ? 'current-password' : 'new-password'}
             value={password} onChange={(e) => setPassword(e.target.value)} />
-        </label>
+        </label>}
         <ErrorMsg error={error} />
         {info && <p className="info" role="status">{info}</p>}
         <button className="btn btn-primary" disabled={busy}>
-          {busy ? 'Aguarde…' : mode === 'entrar' ? 'Entrar com e-mail' : 'Criar conta'}
+          {busy ? 'Aguarde…' : mode === 'entrar' ? 'Entrar com e-mail' : mode === 'criar' ? 'Criar conta' : 'Enviar link de nova senha'}
         </button>
+        {mode === 'entrar' && (
+          <button type="button" className="link-btn" onClick={() => { setMode('esqueci'); setError(''); setInfo('') }}>Esqueci minha senha</button>
+        )}
         <button type="button" className="link-btn" onClick={() => { setMode(mode === 'entrar' ? 'criar' : 'entrar'); setError(''); setInfo('') }}>
-          {mode === 'entrar' ? 'Não tem conta? Criar conta' : 'Já tem conta? Entrar'}
+          {mode === 'entrar' ? 'Não tem conta? Criar conta' : 'Voltar para entrar'}
         </button>
       </form>
       <p className="muted small center-text">Ao entrar, você concorda com os <a href="/termos">Termos de Uso</a> e a <a href="/privacidade">Política de Privacidade</a>.</p>

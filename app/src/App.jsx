@@ -3,6 +3,7 @@ import { supabase, configOk } from './lib/supabase'
 import Login from './screens/Login'
 import Onboarding from './screens/Onboarding'
 import Whatsapp from './screens/Whatsapp'
+import NovaSenha from './screens/NovaSenha'
 import Admin from './screens/Admin'
 import Hoje from './screens/Hoje'
 import Encerrar from './screens/Encerrar'
@@ -25,11 +26,16 @@ export default function App() {
   const [screen, setScreen] = useState('hoje')
   const [params, setParams] = useState({})
   const [menuOpen, setMenuOpen] = useState(false)
+  // Veio pelo link de "Esqueci minha senha"? (o link traz type=recovery no endereço)
+  const [recovery, setRecovery] = useState(() => window.location.hash.includes('type=recovery'))
 
   useEffect(() => {
     if (!configOk) return
     supabase.auth.getSession().then(({ data }) => setSession(data.session))
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setSession(s))
+    const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
+      setSession(s)
+      if (event === 'PASSWORD_RECOVERY') setRecovery(true)
+    })
     return () => sub.subscription.unsubscribe()
   }, [])
 
@@ -65,6 +71,9 @@ export default function App() {
     return <div className="center-page"><p className="muted">Carregando…</p></div>
   }
   if (!session) return <Login />
+  if (recovery) {
+    return <NovaSenha onDone={() => { setRecovery(false); window.history.replaceState(null, '', '/') }} />
+  }
   // Painel do gestor: não passa pelo cadastro de motorista (a própria tela confere se é admin).
   if (path === '/admin') return <Admin session={session} />
   if (!profile.hourly_goal) return <Onboarding profile={profile} onDone={loadProfile} />
